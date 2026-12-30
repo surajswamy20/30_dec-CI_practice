@@ -1,5 +1,5 @@
-import{test, Page, expect} from "@playwright/test"
-import { userlogin, myfixture} from "../../fixtures/myfixture"
+import{test, expect} from "@playwright/test"
+import { userlogin} from "../../fixtures/myfixture"
 
 test("user can login", async({page})=>{
     await page.goto("https://saucedemo.com")
@@ -12,4 +12,9 @@ test("user can login", async({page})=>{
 userlogin("user can login using customfixture", async({page,customuser})=>{
     await customuser.combo()
     await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
+})
+
+userlogin("verify the page logo", async({page,customuser})=>{
+    await customuser.opensite()
+    await expect(page.locator(".login_logo")).toContainText("Swag Labs")
 })

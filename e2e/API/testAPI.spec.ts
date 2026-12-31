@@ -1,4 +1,4 @@
-import {test, expect, request } from "@playwright/test";
+import {test, expect} from "@playwright/test";
 
 test("helthcheck", async({request})=>{
     const responce = await request.get("https://restful-booker.herokuapp.com/ping")

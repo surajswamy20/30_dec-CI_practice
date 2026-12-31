@@ -1,5 +1,9 @@
 import {test, expect, request } from "@playwright/test";
 
+test("helthcheck", async({request})=>{
+    const responce = await request.get("https://restful-booker.herokuapp.com/ping")
+    expect(responce.status()).toBeGreaterThanOrEqual(201)
+})
 
 
 test("verify get request", async({request})=>{
@@ -23,9 +27,9 @@ let token :string
 let bookingid :number
 test.describe.serial("booking ops",()=>{
 test("verify auth post request ",async({request})=>{
-    const resonce = await request.post("https://restful-booker.herokuapp.com/auth",{data:{username :"admin", password :"password123"}})
-    expect(resonce.status()).toBe(200)
-    const body = await resonce.json()
+    const responce = await request.post("https://restful-booker.herokuapp.com/auth",{data:{username :"admin", password :"password123"}})
+    expect(responce.status()).toBe(200)
+    const body = await responce.json()
     console.log(body);
     token  = body.token;
 })
@@ -72,4 +76,25 @@ test ("verify put request", async({request})=>{
     const body = await response.json()
     console.log(body)
 })
+
+test("verify patch request", async({request})=>{
+    const responce = await request.patch(`https://restful-booker.herokuapp.com/booking/${bookingid}`
+        , {headers:{"Cookie":`token=${token}`},data:{  "firstname" : "James",
+    "lastname" : "Brown"
+
+        }}
+    )
+
+     expect(responce.status()).toBe(200)
+    const body = await responce.json()
+    console.log(body)
+     expect(body.firstname).toBe("James")
 })
+
+test("verify delete request", async({request})=>{
+    const responce = await request.delete(`https://restful-booker.herokuapp.com/booking/${bookingid}`,{headers:{"Cookie":`token=${token}`}})
+    expect(responce.status()).toBe(201)   
+    
+})
+})
+

@@ -2,20 +2,21 @@ import {test, expect, request } from "@playwright/test";
 
 
 
-// test("verify get request", async({request})=>{
-//     const responce = await request.get("https://restful-booker.herokuapp.com/booking");
+test("verify get request", async({request})=>{
+    const responce = await request.get("https://restful-booker.herokuapp.com/booking");
 
-//     expect(responce.status()).toBe(200)
-//     const body = await responce.json()
-//     console.log(body);
-// })
+    expect(responce.status()).toBe(200)
+    expect(responce).toBeOK()
+    const body = await responce.json()
+    console.log(body);
+})
 
-// test("verify getbooking",async({request})=>{    
-//     const responce = await request.get("https://restful-booker.herokuapp.com/booking/5")
-//     expect(responce.status()).toBe(200)
-//     const body = await responce.json()
-//     console.log(body);
-// } )
+test("verify getbooking",async({request})=>{    
+    const responce = await request.get("https://restful-booker.herokuapp.com/booking/5")
+    expect(responce.status()).toBe(200)
+    const body = await responce.json()
+    console.log(body);
+} )
 
 
 let token :string 

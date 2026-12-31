@@ -16,5 +16,10 @@ userlogin("user can login using customfixture", async({page,customuser})=>{
 
 userlogin("verify the page logo", async({page,customuser})=>{
     await customuser.opensite()
-    await expect(page.locator(".login_logo")).toContainText("Swag Labs")
+    await expect(customuser.logo).toContainText("Swag Labs")
+})
+
+userlogin("after login page", async({page,customuser})=>{
+    await customuser.combo()
+    expect(customuser.title).toHaveText("Products")
 })

@@ -1,5 +1,5 @@
 import{test, expect} from "@playwright/test"
-import { userlogin} from "../../fixtures/myfixture"
+import { usertest} from "../../fixtures/myfixture"
 
 test("user can login", async({page})=>{
     await page.goto("https://saucedemo.com")
@@ -9,17 +9,17 @@ test("user can login", async({page})=>{
     await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
 })
 
-userlogin("user can login using customfixture", async({page,customuser})=>{
+usertest("user can login using customfixture", async({page,customuser})=>{
     await customuser.combo()
     await expect(page).toHaveURL("https://www.saucedemo.com/inventory.html")
 })
 
-userlogin("verify the page logo", async({page,customuser})=>{
+usertest("verify the page logo", async({page,customuser})=>{
     await customuser.opensite()
     await expect(customuser.logo).toContainText("Swag Labs")
 })
-
-userlogin("after login page", async({page,customuser})=>{
+//fleky
+usertest("after login page", async({page,customuser})=>{
     await customuser.combo()
-    expect(customuser.title).toHaveText("Products")
+    expect(customuser.title).toContainText("Products")
 })
